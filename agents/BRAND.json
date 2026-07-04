@@ -1,0 +1,123 @@
+{
+  "status": "ok",
+  "brand": {
+    "domain": "preview.tabler.io",
+    "title": "Tabler",
+    "description": "Tabler is a design and development company that creates open‑source UI kits, dashboards, and front‑end components for web applications. Their flagship product, the Tabler UI Kit, provides a comprehensive collection of responsive layouts, reusable widgets, and customizable elements such as charts, tables, forms, and navigation components. Tabler’s tools help developers quickly build modern, clean interfaces with built‑in support for popular integrations like Google services, social platforms, and e‑commerce providers. The company focuses on delivering high‑quality, accessible design systems that streamline the creation of professional dashboards, admin panels, and SaaS applications.",
+    "slogan": "Build beautiful dashboards with Tabler UI Kit",
+    "colors": [
+      {
+        "hex": "#246cc4",
+        "name": "Mimesia Blue"
+      },
+      {
+        "hex": "#8bb4e3",
+        "name": "Goluboy Blue"
+      },
+      {
+        "hex": "#4c4c4c",
+        "name": "Shady Character"
+      }
+    ],
+    "logos": [
+      {
+        "url": "https://media.brand.dev/1d80422d-12c5-47d4-b2af-100fc441f065.png",
+        "mode": "light",
+        "colors": [
+          {
+            "hex": "#246cc4",
+            "name": "Mimesia Blue"
+          }
+        ],
+        "resolution": {
+          "width": 128,
+          "height": 128,
+          "aspect_ratio": 1
+        },
+        "type": "icon"
+      },
+      {
+        "url": "https://media.brand.dev/93c4cdf7-f863-40b7-86f3-6ddfb6ca081c.svg",
+        "mode": "light",
+        "colors": [],
+        "resolution": {
+          "width": 184,
+          "height": 40,
+          "aspect_ratio": 4.6
+        },
+        "type": "logo"
+      },
+      {
+        "url": "https://media.brand.dev/2a47bcf2-3cf0-460f-b0aa-14eb8b5b8da3.svg",
+        "mode": "light",
+        "colors": [
+          {
+            "hex": "#4c4c4c",
+            "name": "Shady Character"
+          }
+        ],
+        "resolution": {
+          "width": 110,
+          "height": 32,
+          "aspect_ratio": 3.44
+        },
+        "type": "logo"
+      }
+    ],
+    "backdrops": [
+      {
+        "url": "https://media.brand.dev/bc4a1c06-d6ec-4917-8f59-8a0ad18c6b2a.png",
+        "colors": [
+          {
+            "hex": "#3e70ae",
+            "name": "Wide Sky"
+          },
+          {
+            "hex": "#818489",
+            "name": "Victorian Pewter"
+          },
+          {
+            "hex": "#f5f6f7",
+            "name": "Gram’s Hair"
+          }
+        ],
+        "resolution": {
+          "width": 1000,
+          "height": 500,
+          "aspect_ratio": 2
+        }
+      }
+    ],
+    "socials": [
+      {
+        "type": "x",
+        "url": "https://x.com/tabler_ui"
+      }
+    ],
+    "email": null,
+    "phone": null,
+    "is_nsfw": false,
+    "industries": {
+      "eic": [
+        {
+          "industry": "Technology",
+          "subindustry": "Developer Tools & APIs"
+        }
+      ]
+    },
+    "links": {
+      "blog": null,
+      "careers": null,
+      "privacy": null,
+      "terms": "https://preview.tabler.io/terms-of-service.html",
+      "contact": null,
+      "pricing": "https://preview.tabler.io/pricing.html"
+    },
+    "primary_language": "english"
+  },
+  "code": 200,
+  "key_metadata": {
+    "credits_consumed": 10,
+    "credits_remaining": 0
+  }
+}

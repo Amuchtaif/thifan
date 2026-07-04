@@ -1,0 +1,72 @@
+// resources/sass/_custom.scss
+
+/* Gradient background for body */
+body {
+    background: linear-gradient(135deg, #f0f4ff 0%, #d9e4ff 100%);
+    background-attachment: fixed;
+    color: var(--tblr-body-color);
+}
+
+/* Glassmorphism for headers */
+.navbar-blur {
+    backdrop-filter: blur(12px);
+    background: rgba(255, 255, 255, 0.75) !important;
+    box-shadow: rgba(0, 0, 0, 0.08) 0 2px 4px 0;
+}
+
+/* Dark mode variables */
+[data-theme="dark"] body {
+    background: linear-gradient(135deg, #1a1f2e 0%, #2c3a5b 100%);
+    color: #e5e7eb;
+}
+[data-theme="dark"] .navbar-blur {
+    background: rgba(0, 0, 0, 0.6) !important;
+    color: #e5e7eb;
+}
+
+/* Card enhancements */
+.card-glass {
+    backdrop-filter: blur(8px);
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(0,0,0,.125);
+    border-radius: 0.75rem;
+    transition: transform 0.2s ease;
+}
+.card-glass:hover {
+    transform: translateY(-4px);
+    box-shadow: rgba(0,0,0,.12) 0 8px 20px;
+}
+
+/* Button gradient and animation */
+.btn-primary {
+    background: linear-gradient(45deg, var(--tblr-primary), #5a8dee);
+    border: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.btn-primary:hover {
+    transform: scale(1.03);
+    box-shadow: rgba(0,0,0,.15) 0 4px 8px;
+}
+
+/* Fade-in-up animation */
+@keyframes fadeInUp {
+    0% { opacity: 0; transform: translateY(20px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in-up {
+    animation: fadeInUp 0.6s ease forwards;
+}
+
+/* Mini tile styles */
+.tile-icon {
+    width: 2.5rem; height: 2.5rem;
+    display: inline-flex; align-items: center; justify-content: center;
+    border-radius: 0.5rem; background: var(--tblr-primary);
+    color: #fff;
+    margin-right: 0.75rem;
+}
+
+/* Table hover effect */
+.table-hover tbody tr:hover {
+    background-color: rgba(0,0,0,.04);
+}

@@ -1,0 +1,262 @@
+{
+  "mode": "light",
+  "colors": {
+    "accent": "#066fd1",
+    "background": "#f9fafb",
+    "text": "#374151"
+  },
+  "typography": {
+    "headings": {
+      "h1": {
+        "fontFamily": "Inter Var",
+        "fontSize": "32px",
+        "fontWeight": 700,
+        "lineHeight": "38px",
+        "letterSpacing": "0px",
+        "fontFallbacks": [
+          "Inter Var",
+          "Inter",
+          "-apple-system",
+          "BlinkMacSystemFont",
+          "San Francisco",
+          "Segoe UI",
+          "Roboto",
+          "Helvetica Neue",
+          "sans-serif"
+        ]
+      },
+      "h2": {
+        "fontFamily": "Inter Var",
+        "fontSize": "26px",
+        "fontWeight": 600,
+        "lineHeight": "28px",
+        "letterSpacing": "0px",
+        "fontFallbacks": [
+          "Inter Var",
+          "Inter",
+          "-apple-system",
+          "BlinkMacSystemFont",
+          "San Francisco",
+          "Segoe UI",
+          "Roboto",
+          "Helvetica Neue",
+          "sans-serif"
+        ]
+      },
+      "h3": {
+        "fontFamily": "Inter Var",
+        "fontSize": "21px",
+        "fontWeight": 600,
+        "lineHeight": "28px",
+        "letterSpacing": "0px",
+        "fontFallbacks": [
+          "Inter Var",
+          "Inter",
+          "-apple-system",
+          "BlinkMacSystemFont",
+          "San Francisco",
+          "Segoe UI",
+          "Roboto",
+          "Helvetica Neue",
+          "sans-serif"
+        ]
+      },
+      "h4": {
+        "fontFamily": "Inter Var",
+        "fontSize": "17px",
+        "fontWeight": 600,
+        "lineHeight": "20px",
+        "letterSpacing": "0px",
+        "fontFallbacks": [
+          "Inter Var",
+          "Inter",
+          "-apple-system",
+          "BlinkMacSystemFont",
+          "San Francisco",
+          "Segoe UI",
+          "Roboto",
+          "Helvetica Neue",
+          "sans-serif"
+        ]
+      }
+    },
+    "p": {
+      "fontFamily": "Inter Var",
+      "fontSize": "14px",
+      "fontWeight": 400,
+      "lineHeight": "20px",
+      "letterSpacing": "0px",
+      "fontFallbacks": [
+        "Inter Var",
+        "Inter",
+        "-apple-system",
+        "BlinkMacSystemFont",
+        "San Francisco",
+        "Segoe UI",
+        "Roboto",
+        "Helvetica Neue",
+        "sans-serif"
+      ]
+    }
+  },
+  "elementSpacing": {
+    "xs": "4px",
+    "sm": "8px",
+    "md": "16px",
+    "lg": "20px",
+    "xl": "32px"
+  },
+  "shadows": {
+    "sm": "rgba(31, 41, 55, 0.06) 0px 1px 1px 0px",
+    "md": "rgba(0, 0, 0, 0.07) 0px 16px 24px 2px, rgba(0, 0, 0, 0.06) 0px 6px 30px 5px, rgba(0, 0, 0, 0.1) 0px 8px 10px -5px",
+    "lg": "none",
+    "xl": "none",
+    "inner": "none"
+  },
+  "components": {
+    "button": {
+      "primary": {
+        "backgroundColor": "#066fd1",
+        "color": "#f9fafb",
+        "borderColor": "transparent",
+        "borderRadius": "6px",
+        "borderWidth": "1px",
+        "borderStyle": "solid",
+        "padding": "9px 16px",
+        "fontSize": "14px",
+        "fontWeight": 500,
+        "minWidth": "40px",
+        "minHeight": "40px",
+        "textDecoration": "none",
+        "boxShadow": "rgba(31, 41, 55, 0.06) 0px 1px 1px 0px",
+        "fontFallbacks": [
+          "Inter Var",
+          "Inter",
+          "-apple-system",
+          "BlinkMacSystemFont",
+          "San Francisco",
+          "Segoe UI",
+          "Roboto",
+          "Helvetica Neue",
+          "sans-serif"
+        ],
+        "fontFamily": "Inter Var",
+        "css": "box-sizing: border-box; display: inline-block; min-width: 40px; min-height: 40px; background-color: #066fd1; color: #f9fafb; border: 1px solid transparent; border-radius: 6px; padding: 9px 16px; font-size: 14px; font-weight: 500; font-family: \"Inter Var\", Inter, -apple-system, BlinkMacSystemFont, \"San Francisco\", \"Segoe UI\", Roboto, \"Helvetica Neue\", sans-serif; text-decoration: none; box-shadow: rgba(31, 41, 55, 0.06) 0px 1px 1px 0px;"
+      },
+      "secondary": {
+        "backgroundColor": "#ffffff",
+        "color": "#374151",
+        "borderColor": "#e5e7eb",
+        "borderRadius": "6px",
+        "borderWidth": "1px",
+        "borderStyle": "solid",
+        "padding": "9px 16px",
+        "fontSize": "14px",
+        "fontWeight": 500,
+        "minWidth": "40px",
+        "minHeight": "40px",
+        "textDecoration": "none",
+        "boxShadow": "rgba(31, 41, 55, 0.06) 0px 1px 1px 0px",
+        "fontFallbacks": [
+          "Inter Var",
+          "Inter",
+          "-apple-system",
+          "BlinkMacSystemFont",
+          "San Francisco",
+          "Segoe UI",
+          "Roboto",
+          "Helvetica Neue",
+          "sans-serif"
+        ],
+        "fontFamily": "Inter Var",
+        "css": "box-sizing: border-box; display: inline-block; min-width: 40px; min-height: 40px; background-color: #ffffff; color: #374151; border: 1px solid #e5e7eb; border-radius: 6px; padding: 9px 16px; font-size: 14px; font-weight: 500; font-family: \"Inter Var\", Inter, -apple-system, BlinkMacSystemFont, \"San Francisco\", \"Segoe UI\", Roboto, \"Helvetica Neue\", sans-serif; text-decoration: none; box-shadow: rgba(31, 41, 55, 0.06) 0px 1px 1px 0px;"
+      },
+      "link": {
+        "backgroundColor": "transparent",
+        "color": "#374151",
+        "borderColor": "transparent",
+        "borderRadius": "0px",
+        "borderWidth": "0px",
+        "borderStyle": "none",
+        "padding": "0px",
+        "fontSize": "14px",
+        "fontWeight": 400,
+        "minWidth": "0px",
+        "minHeight": "0px",
+        "textDecoration": "none",
+        "boxShadow": "none",
+        "fontFallbacks": [
+          "Inter Var",
+          "Inter",
+          "-apple-system",
+          "BlinkMacSystemFont",
+          "San Francisco",
+          "Segoe UI",
+          "Roboto",
+          "Helvetica Neue",
+          "sans-serif"
+        ],
+        "fontFamily": "Inter Var",
+        "css": "color: #374151; font-size: 14px; font-weight: 400; font-family: \"Inter Var\", Inter, -apple-system, BlinkMacSystemFont, \"San Francisco\", \"Segoe UI\", Roboto, \"Helvetica Neue\", sans-serif; text-decoration: none;"
+      }
+    },
+    "card": {
+      "backgroundColor": "#f9fafb",
+      "borderColor": "#e5e7eb",
+      "borderRadius": "8px",
+      "borderWidth": "1px",
+      "borderStyle": "solid",
+      "padding": "16px",
+      "boxShadow": "none",
+      "textColor": "#374151",
+      "css": "background-color: #f9fafb; color: #374151; border: 1px solid #e5e7eb; border-radius: 8px; padding: 16px;"
+    }
+  },
+  "fontLinks": {
+    "Inter Var": {
+      "type": "custom",
+      "files": {
+        "100": "https://rsms.me/inter/font-files/InterVariable.woff2?v=4.1",
+        "200": "https://rsms.me/inter/font-files/InterVariable.woff2?v=4.1",
+        "300": "https://rsms.me/inter/font-files/InterVariable.woff2?v=4.1",
+        "400": "https://rsms.me/inter/font-files/InterVariable.woff2?v=4.1",
+        "500": "https://rsms.me/inter/font-files/InterVariable.woff2?v=4.1",
+        "600": "https://rsms.me/inter/font-files/InterVariable.woff2?v=4.1",
+        "700": "https://rsms.me/inter/font-files/InterVariable.woff2?v=4.1",
+        "800": "https://rsms.me/inter/font-files/InterVariable.woff2?v=4.1",
+        "900": "https://rsms.me/inter/font-files/InterVariable.woff2?v=4.1"
+      },
+      "displayName": "Inter Var"
+    },
+    "Inter": {
+      "type": "google",
+      "files": {
+        "100": "https://fonts.gstatic.com/s/inter/v20/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuLyeMZhrib2Bg-4.ttf",
+        "200": "https://fonts.gstatic.com/s/inter/v20/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuDyfMZhrib2Bg-4.ttf",
+        "300": "https://fonts.gstatic.com/s/inter/v20/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuOKfMZhrib2Bg-4.ttf",
+        "400": "https://fonts.gstatic.com/s/inter/v20/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuLyfMZhrib2Bg-4.ttf",
+        "500": "https://fonts.gstatic.com/s/inter/v20/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuI6fMZhrib2Bg-4.ttf",
+        "600": "https://fonts.gstatic.com/s/inter/v20/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuGKYMZhrib2Bg-4.ttf",
+        "700": "https://fonts.gstatic.com/s/inter/v20/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuFuYMZhrib2Bg-4.ttf",
+        "800": "https://fonts.gstatic.com/s/inter/v20/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuDyYMZhrib2Bg-4.ttf",
+        "900": "https://fonts.gstatic.com/s/inter/v20/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuBWYMZhrib2Bg-4.ttf"
+      },
+      "category": "sans-serif"
+    },
+    "Roboto": {
+      "type": "google",
+      "files": {
+        "100": "https://fonts.gstatic.com/s/roboto/v51/KFOMCnqEu92Fr1ME7kSn66aGLdTylUAMQXC89YmC2DPNWubEbGmTggvWl0Qn.ttf",
+        "200": "https://fonts.gstatic.com/s/roboto/v51/KFOMCnqEu92Fr1ME7kSn66aGLdTylUAMQXC89YmC2DPNWuZEbWmTggvWl0Qn.ttf",
+        "300": "https://fonts.gstatic.com/s/roboto/v51/KFOMCnqEu92Fr1ME7kSn66aGLdTylUAMQXC89YmC2DPNWuaabWmTggvWl0Qn.ttf",
+        "400": "https://fonts.gstatic.com/s/roboto/v51/KFOMCnqEu92Fr1ME7kSn66aGLdTylUAMQXC89YmC2DPNWubEbWmTggvWl0Qn.ttf",
+        "500": "https://fonts.gstatic.com/s/roboto/v51/KFOMCnqEu92Fr1ME7kSn66aGLdTylUAMQXC89YmC2DPNWub2bWmTggvWl0Qn.ttf",
+        "600": "https://fonts.gstatic.com/s/roboto/v51/KFOMCnqEu92Fr1ME7kSn66aGLdTylUAMQXC89YmC2DPNWuYaammTggvWl0Qn.ttf",
+        "700": "https://fonts.gstatic.com/s/roboto/v51/KFOMCnqEu92Fr1ME7kSn66aGLdTylUAMQXC89YmC2DPNWuYjammTggvWl0Qn.ttf",
+        "800": "https://fonts.gstatic.com/s/roboto/v51/KFOMCnqEu92Fr1ME7kSn66aGLdTylUAMQXC89YmC2DPNWuZEammTggvWl0Qn.ttf",
+        "900": "https://fonts.gstatic.com/s/roboto/v51/KFOMCnqEu92Fr1ME7kSn66aGLdTylUAMQXC89YmC2DPNWuZtammTggvWl0Qn.ttf"
+      },
+      "category": "sans-serif"
+    }
+  }
+}
