@@ -17,14 +17,42 @@ class TrainerRegistrationController extends Controller
 
     public function create()
     {
-        return view('registration');
+        $provinces = \App\Services\NiathService::getProvinces();
+        return view('registration', compact('provinces'));
+    }
+
+    public function generateNiath(Request $request)
+    {
+        $validated = $request->validate([
+            'kode_prov' => 'required|string|size:2',
+            'tanggal_lahir' => 'required|string',
+        ]);
+
+        try {
+            $niath = \App\Services\NiathService::generate(
+                '02', // Pelatih
+                $validated['kode_prov'],
+                $validated['tanggal_lahir'],
+                date('Y')
+            );
+
+            return response()->json([
+                'success' => true,
+                'niat' => $niath
+            ]);
+        } catch (\Exception $e) {
+            return response()->json([
+                'success' => false,
+                'message' => $e->getMessage()
+            ], 422);
+        }
     }
 
     public function store(Request $request)
     {
         $validated = $request->validate([
             'nama_lengkap' => 'required|string|max:255',
-            'niat_nik' => 'required|string|max:255',
+            'provinsi_code' => 'required|string|size:2',
             'tempat_lahir' => 'required|string|max:255',
             'tanggal_lahir' => 'required|date',
             'alamat_lengkap' => 'required|string',
@@ -36,6 +64,15 @@ class TrainerRegistrationController extends Controller
             'whatsapp' => 'required|string|max:20|unique:trainer_registrations,whatsapp',
             'password' => 'required|string|min:8',
         ]);
+
+        // Auto generate NIATH on backend submission
+        $niath = \App\Services\NiathService::generate(
+            '02', // Pelatih
+            $validated['provinsi_code'],
+            $validated['tanggal_lahir'],
+            date('Y')
+        );
+        $validated['niat_nik'] = $niath;
 
         // Decode JSON lanah untuk validasi minimal 1 tag
         $lanahArray = json_decode($validated['lanah'], true);
@@ -81,7 +118,7 @@ class TrainerRegistrationController extends Controller
 
             // Otomatis membuat draf SK
             Sk::create([
-                'nomor_sk' => 'SK/DRAFT/' . date('Y') . '/' . Str::upper(Str::random(5)),
+                'nomor_sk' => 'SK/ZHO-KATABA/' . date('Y') . '/' . Str::upper(Str::random(5)),
                 'tahun' => date('Y'),
                 'coach_id' => $coach->id,
                 'daftar_lanah' => $lanahArray,

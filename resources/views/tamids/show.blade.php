@@ -10,14 +10,14 @@
             <div class="card-header">
                 <h3 class="card-title">Detail Tamid: {{ $tamid->nama_lengkap }}</h3>
                 <div class="card-actions">
-                    <a href="{{ route('tamids.edit', $tamid->id) }}" class="btn btn-warning btn-sm">Edit</a>
+                    <a href="{{ route('tamids.edit', [$tamid->id] + request()->query()) }}" class="btn btn-warning btn-sm">Edit</a>
                 </div>
             </div>
             <div class="card-body">
                 <div class="datagrid">
                     <div class="datagrid-item">
-                        <div class="datagrid-title">NIS Internal</div>
-                        <div class="datagrid-content">{{ $tamid->nis_internal }}</div>
+                        <div class="datagrid-title">NIATH</div>
+                        <div class="datagrid-content"><span class="badge bg-secondary-lt fw-bold">{{ $tamid->nis_internal }}</span></div>
                     </div>
                     <div class="datagrid-item">
                         <div class="datagrid-title">Nama Lengkap</div>
@@ -36,12 +36,8 @@
                         <div class="datagrid-content">{{ $tamid->tempat_lahir }}, {{ \Carbon\Carbon::parse($tamid->tanggal_lahir)->format('d M Y') }}</div>
                     </div>
                     <div class="datagrid-item">
-                        <div class="datagrid-title">Nama Ayah</div>
-                        <div class="datagrid-content">{{ $tamid->nama_ayah }}</div>
-                    </div>
-                    <div class="datagrid-item">
-                        <div class="datagrid-title">Nama Ibu</div>
-                        <div class="datagrid-content">{{ $tamid->nama_ibu }}</div>
+                        <div class="datagrid-title">Nama Orang Tua</div>
+                        <div class="datagrid-content">{{ $tamid->nama_orang_tua ?: ($tamid->nama_ayah ?: $tamid->nama_ibu) }}</div>
                     </div>
                     <div class="datagrid-item">
                         <div class="datagrid-title">Nomor HP Orang Tua</div>
@@ -66,7 +62,7 @@
                 </div>
             </div>
             <div class="card-footer">
-                <a href="{{ route('tamids.index') }}" class="btn btn-link">Kembali</a>
+                <a href="{{ route('tamids.index', request()->query()) }}" class="btn btn-link">Kembali</a>
             </div>
         </div>
     </div>

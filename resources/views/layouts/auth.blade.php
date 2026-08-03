@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'Autentikasi') - {{ config('app.name', 'Thifan Po Khan') }}</title>
+    <link rel="icon" href="{{ asset('logo-thifan.png') }}" type="image/png">
+    <link rel="shortcut icon" href="{{ asset('favicon.ico') }}" type="image/x-icon">
 
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -80,8 +82,19 @@
         }
 
         @media (max-width: 576px) {
+            body {
+                padding: 1.5rem 0.5rem !important;
+            }
             .auth-card {
-                padding: 2rem 1.5rem;
+                padding: 1.75rem 1.25rem !important;
+                border-radius: 16px !important;
+            }
+            .auth-title {
+                font-size: 1.5rem !important;
+            }
+            .auth-subtitle {
+                font-size: 0.88rem !important;
+                margin-bottom: 1.5rem !important;
             }
         }
 

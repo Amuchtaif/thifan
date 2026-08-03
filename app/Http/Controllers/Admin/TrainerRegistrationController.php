@@ -25,7 +25,7 @@ class TrainerRegistrationController extends Controller
 
     public function index()
     {
-        $registrations = TrainerRegistration::latest()->get();
+        $registrations = TrainerRegistration::latest()->paginate(10);
         return view('admin.trainer-registrations.index', compact('registrations'));
     }
 

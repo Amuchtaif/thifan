@@ -101,6 +101,35 @@
         color: #D97706;
         margin: 0;
     }
+    
+    @media (max-width: 576px) {
+        .summary-card {
+            padding: 1.5rem 1rem !important;
+            border-radius: 16px !important;
+        }
+        .summary-title {
+            font-size: 1.5rem !important;
+        }
+        .summary-subtitle {
+            font-size: 0.88rem !important;
+            margin-bottom: 1.5rem !important;
+        }
+        .detail-table td {
+            font-size: 0.85rem !important;
+            padding: 0.6rem 0 !important;
+        }
+        .status-badge-container {
+            padding: 0.75rem !important;
+            margin-bottom: 1.5rem !important;
+            gap: 8px !important;
+        }
+        .status-title {
+            font-size: 0.88rem !important;
+        }
+        .status-desc {
+            font-size: 0.78rem !important;
+        }
+    }
 </style>
 @endsection
 
@@ -154,7 +183,7 @@
                 <td class="detail-value">{{ $registration->nama_lengkap }}</td>
             </tr>
             <tr>
-                <td class="detail-label">NIAT / NIK</td>
+                <td class="detail-label">NIATH</td>
                 <td class="detail-value">{{ $registration->niat_nik }}</td>
             </tr>
             <tr>

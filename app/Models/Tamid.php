@@ -12,6 +12,7 @@ class Tamid extends Model
         'jenis_kelamin',
         'tempat_lahir',
         'tanggal_lahir',
+        'nama_orang_tua',
         'nama_ayah',
         'nama_ibu',
         'nomor_hp_orang_tua',

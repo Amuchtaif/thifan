@@ -28,7 +28,7 @@ class LanahController extends Controller
             });
         }
 
-        $lanahs = $query->paginate(10);
+        $lanahs = $query->paginate(10)->withQueryString();
         return view('lanahs.index', compact('lanahs'));
     }
 
@@ -62,7 +62,7 @@ class LanahController extends Controller
             }
         }
 
-        return redirect()->route('lanahs.index')->with('success', 'Data Lanah berhasil ditambahkan.');
+        return redirect()->route('lanahs.index', $request->query())->with('success', 'Data Lanah berhasil ditambahkan.');
     }
 
     /**
@@ -115,13 +115,13 @@ class LanahController extends Controller
 
         $lanah->update($validated);
 
-        return redirect()->route('lanahs.index')->with('success', 'Data Lanah berhasil diperbarui.');
+        return redirect()->route('lanahs.index', $request->query())->with('success', 'Data Lanah berhasil diperbarui.');
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Lanah $lanah)
+    public function destroy(Request $request, Lanah $lanah)
     {
         if (auth()->user()->role === 'pelatih') {
             $coach = auth()->user()->coach;
@@ -132,6 +132,36 @@ class LanahController extends Controller
 
         // Check if there are related tamids or coaches before delete (can add logic here)
         $lanah->delete();
-        return redirect()->route('lanahs.index')->with('success', 'Data Lanah berhasil dihapus.');
+        return redirect()->route('lanahs.index', $request->query())->with('success', 'Data Lanah berhasil dihapus.');
+    }
+
+    /**
+     * Remove multiple specified resources from storage.
+     */
+    public function bulkDestroy(Request $request)
+    {
+        $validated = $request->validate([
+            'ids' => 'required|array',
+            'ids.*' => 'exists:lanahs,id',
+        ]);
+
+        $ids = $validated['ids'];
+
+        if (auth()->user()->role === 'pelatih') {
+            $coach = auth()->user()->coach;
+            $allowedIds = $coach ? $coach->lanahs->pluck('id')->toArray() : [];
+            $ids = array_intersect($ids, $allowedIds);
+        }
+
+        if (!empty($ids)) {
+            $lanahs = Lanah::whereIn('id', $ids)->get();
+            foreach ($lanahs as $lanah) {
+                $lanah->delete();
+            }
+            $count = count($ids);
+            return redirect()->route('lanahs.index', $request->query())->with('success', "{$count} Data Lanah berhasil dihapus.");
+        }
+
+        return redirect()->route('lanahs.index', $request->query())->with('error', 'Tidak ada data Lanah yang dapat dihapus.');
     }
 }

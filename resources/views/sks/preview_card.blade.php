@@ -28,8 +28,10 @@
                         Email: <span style="color: #0066cc; text-decoration: underline;">kmkataba@gmail.com</span> Telepon: <span style="color: #0066cc; text-decoration: underline;">08971217018</span>
                     </div>
                 </td>
-                <!-- Right Dummy Column for Perfect Balancing -->
-                <td style="width: 90px; vertical-align: middle; padding-bottom: 5px;"></td>
+                <!-- Right Logo Column -->
+                <td style="width: 90px; vertical-align: middle; text-align: right; padding-bottom: 5px;">
+                    <img src="{{ asset('logo-thifan.png') }}" style="width: 80px; height: auto; display: block; margin-left: auto;" alt="Logo Thifan">
+                </td>
             </tr>
         </table>
         
@@ -103,11 +105,6 @@
                 <td style="padding: 4px 0; vertical-align: top;">{{ optional($sk->coach)->kode_pelatih }}</td>
             </tr>
             <tr>
-                <td style="padding: 4px 0; vertical-align: top;">NIK</td>
-                <td style="text-align: center; padding: 4px 0; vertical-align: top;">:</td>
-                <td style="padding: 4px 0; vertical-align: top;">{{ optional($sk->coach)->nik }}</td>
-            </tr>
-            <tr>
                 <td style="padding: 4px 0; vertical-align: top;">Alamat Lengkap</td>
                 <td style="text-align: center; padding: 4px 0; vertical-align: top;">:</td>
                 <td style="padding: 4px 0; vertical-align: top;">{{ optional($sk->coach)->alamat }}</td>
@@ -121,6 +118,11 @@
                 <td style="padding: 4px 0; vertical-align: top;">Tingkat</td>
                 <td style="text-align: center; padding: 4px 0; vertical-align: top;">:</td>
                 <td style="padding: 4px 0; vertical-align: top;">{{ optional($sk->coach)->tingkatan ?? 'Dasar 1/Fuen Namsuit (Putih)' }}</td>
+            </tr>
+            <tr>
+                <td style="padding: 4px 0; vertical-align: top;">Tempat Melatih (Lanah)</td>
+                <td style="text-align: center; padding: 4px 0; vertical-align: top;">:</td>
+                <td style="padding: 4px 0; vertical-align: top;">{{ is_array($sk->daftar_lanah) ? implode(', ', $sk->daftar_lanah) : ($sk->daftar_lanah ?? '-') }}</td>
             </tr>
             <tr>
                 <td style="padding: 4px 0; vertical-align: top;">Berlaku</td>
@@ -151,10 +153,10 @@
                     Thifan Po Khan
                     
                     <div style="position: relative; height: 80px; margin: 5px 0;">
-                        <!-- Signature SVG -->
-                        
-                        <!-- Red Stamp Seal -->
-                        
+                        <!-- Signature Image -->
+                        <div style="position: absolute; left: 50%; margin-left: -35px; top: 0px; z-index: 10;">
+                            <img src="{{ asset('ttd-ketua.png') }}" style="height: 70px; width: auto; max-width: 130px; display: block;" alt="TTD Pimpinan">
+                        </div>
                     </div>
                     
                     <div style="margin-top: 10px;">
@@ -167,7 +169,10 @@
                     Thifan Po Khan
                     
                     <div style="position: relative; height: 80px; margin: 5px 0;">
-                        
+                        <!-- Signature Image -->
+                        <div style="position: absolute; left: 50%; margin-left: -35px; top: 0px; z-index: 10;">
+                            <img src="{{ asset('ttd-seker.png') }}" style="height: 70px; width: auto; max-width: 130px; display: block;" alt="TTD Sekretaris">
+                        </div>
                     </div>
                     
                     <div style="margin-top: 10px;">

@@ -49,12 +49,12 @@
                 @if(Auth::user()->role !== 'pelatih' && in_array($sk->status, ['draft', 'menunggu_review', 'menunggu_approval']))
                 <hr>
                 <div class="d-flex flex-column gap-2 mt-3">
-                    <form action="{{ route('sks.approve', $sk->id) }}" method="POST">
+                    <form action="{{ route('sks.approve', [$sk->id] + request()->query()) }}" method="POST">
                         @csrf
                         <button type="submit" class="btn btn-success w-100">Setujui SK</button>
                     </form>
                     
-                    <form action="{{ route('sks.reject', $sk->id) }}" method="POST" class="border-top pt-3 mt-2">
+                    <form action="{{ route('sks.reject', [$sk->id] + request()->query()) }}" method="POST" class="border-top pt-3 mt-2">
                         @csrf
                         <div class="mb-3">
                             <label class="form-label text-danger">Alasan Penolakan</label>
@@ -66,7 +66,7 @@
                 @endif
             </div>
             <div class="card-footer d-flex justify-content-between align-items-center">
-                <a href="{{ route('sks.index') }}" class="btn btn-link">Kembali</a>
+                <a href="{{ route('sks.index', request()->query()) }}" class="btn btn-link">Kembali</a>
                 @if(in_array($sk->status, ['aktif', 'disetujui', 'sk_terbit']))
                     <a href="{{ route('sks.pdf', $sk->id) }}" class="btn btn-success" target="_blank">Unduh PDF</a>
                 @endif

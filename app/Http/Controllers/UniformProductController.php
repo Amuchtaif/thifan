@@ -25,13 +25,14 @@ class UniformProductController extends Controller
             $query->where('nama_produk', 'like', "%{$search}%")
                   ->orWhere('kategori', 'like', "%{$search}%");
         }
-        $products = $query->paginate(10);
+        $products = $query->paginate(10)->withQueryString();
         return view('uniform_products.index', compact('products'));
     }
 
     public function create()
     {
-        return view('uniform_products.create');
+        $sizes = ['XS', 'S', 'M', 'L', 'XL', 'XXL'];
+        return view('uniform_products.create', compact('sizes'));
     }
 
     public function store(Request $request)
@@ -40,12 +41,28 @@ class UniformProductController extends Controller
             'nama_produk' => 'required|string|max:255',
             'kategori' => 'required|string|max:100',
             'harga' => 'required|numeric|min:0',
-            'stok' => 'required|integer|min:0',
+            'stok_per_ukuran' => 'required|array',
+            'stok_per_ukuran.*' => 'nullable|integer|min:0',
             'deskripsi' => 'nullable|string',
             'status' => 'required|in:tersedia,habis,pre_order',
         ]);
+
+        $sizes = ['XS', 'S', 'M', 'L', 'XL', 'XXL'];
+        $stokMap = [];
+        foreach ($sizes as $size) {
+            $stokMap[$size] = isset($validated['stok_per_ukuran'][$size]) ? (int) $validated['stok_per_ukuran'][$size] : 0;
+        }
+
+        $validated['stok_per_ukuran'] = $stokMap;
+        $validated['stok'] = array_sum($stokMap);
+
+        if ($validated['stok'] <= 0 && $validated['status'] === 'tersedia') {
+            $validated['status'] = 'habis';
+        }
+
         UniformProduct::create($validated);
-        return redirect()->route('uniform-products.index')->with('success', 'Produk Seragam ditambahkan.');
+
+        return redirect()->route('uniform-products.index', $request->query())->with('success', 'Produk Seragam ditambahkan.');
     }
 
     public function show(UniformProduct $uniformProduct)
@@ -55,7 +72,8 @@ class UniformProductController extends Controller
 
     public function edit(UniformProduct $uniformProduct)
     {
-        return view('uniform_products.edit', compact('uniformProduct'));
+        $sizes = ['XS', 'S', 'M', 'L', 'XL', 'XXL'];
+        return view('uniform_products.edit', compact('uniformProduct', 'sizes'));
     }
 
     public function update(Request $request, UniformProduct $uniformProduct)
@@ -64,17 +82,35 @@ class UniformProductController extends Controller
             'nama_produk' => 'required|string|max:255',
             'kategori' => 'required|string|max:100',
             'harga' => 'required|numeric|min:0',
-            'stok' => 'required|integer|min:0',
+            'stok_per_ukuran' => 'required|array',
+            'stok_per_ukuran.*' => 'nullable|integer|min:0',
             'deskripsi' => 'nullable|string',
             'status' => 'required|in:tersedia,habis,pre_order',
         ]);
+
+        $sizes = ['XS', 'S', 'M', 'L', 'XL', 'XXL'];
+        $stokMap = [];
+        foreach ($sizes as $size) {
+            $stokMap[$size] = isset($validated['stok_per_ukuran'][$size]) ? (int) $validated['stok_per_ukuran'][$size] : 0;
+        }
+
+        $validated['stok_per_ukuran'] = $stokMap;
+        $validated['stok'] = array_sum($stokMap);
+
+        if ($validated['stok'] <= 0 && $validated['status'] === 'tersedia') {
+            $validated['status'] = 'habis';
+        } elseif ($validated['stok'] > 0 && $validated['status'] === 'habis') {
+            $validated['status'] = 'tersedia';
+        }
+
         $uniformProduct->update($validated);
-        return redirect()->route('uniform-products.index')->with('success', 'Produk Seragam diperbarui.');
+
+        return redirect()->route('uniform-products.index', $request->query())->with('success', 'Produk Seragam diperbarui.');
     }
 
-    public function destroy(UniformProduct $uniformProduct)
+    public function destroy(Request $request, UniformProduct $uniformProduct)
     {
         $uniformProduct->delete();
-        return redirect()->route('uniform-products.index')->with('success', 'Produk Seragam dihapus.');
+        return redirect()->route('uniform-products.index', $request->query())->with('success', 'Produk Seragam dihapus.');
     }
 }

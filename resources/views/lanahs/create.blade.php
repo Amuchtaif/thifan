@@ -6,7 +6,7 @@
 @section('content')
 <div class="row">
     <div class="col-12">
-        <form action="{{ route('lanahs.store') }}" method="POST" class="card">
+        <form action="{{ route('lanahs.store', request()->query()) }}" method="POST" class="card">
             @csrf
             <div class="card-header">
                 <h4 class="card-title">Tambah Data Lanah</h4>
@@ -50,7 +50,7 @@
             </div>
             <div class="card-footer text-end">
                 <div class="d-flex">
-                    <a href="{{ route('lanahs.index') }}" class="btn btn-link">Batal</a>
+                    <a href="{{ route('lanahs.index', request()->query()) }}" class="btn btn-link">Batal</a>
                     <button type="submit" class="btn btn-primary ms-auto">Simpan</button>
                 </div>
             </div>

@@ -6,7 +6,7 @@
 @section('content')
 <div class="row">
     <div class="col-12">
-        <form action="{{ route('sks.store') }}" method="POST" class="card">
+        <form action="{{ route('sks.store', request()->query()) }}" method="POST" class="card">
             @csrf
             <div class="card-header">
                 <h4 class="card-title">Buat SK Baru</h4>
@@ -71,7 +71,7 @@
             </div>
             <div class="card-footer text-end">
                 <div class="d-flex">
-                    <a href="{{ route('sks.index') }}" class="btn btn-link">Batal</a>
+                    <a href="{{ route('sks.index', request()->query()) }}" class="btn btn-link">Batal</a>
                     <button type="submit" class="btn btn-primary ms-auto">Simpan</button>
                 </div>
             </div>

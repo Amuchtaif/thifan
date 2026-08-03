@@ -31,4 +31,33 @@ class UniformOrder extends Model
     {
         return $this->belongsTo(UniformProduct::class);
     }
+
+    public function payments()
+    {
+        return $this->hasMany(UniformOrderPayment::class)->orderBy('tanggal_bayar', 'asc')->orderBy('created_at', 'asc');
+    }
+
+    public function getTotalTerbayarAttribute()
+    {
+        return (float) $this->payments()->sum('jumlah_bayar');
+    }
+
+    public function getSisaPembayaranAttribute()
+    {
+        return max(0, (float) $this->total_harga - $this->total_terbayar);
+    }
+
+    public function syncStatusPembayaran()
+    {
+        $totalTerbayar = $this->total_terbayar;
+        if ($totalTerbayar >= $this->total_harga && $this->total_harga > 0) {
+            $this->status_pembayaran = 'lunas';
+        } elseif ($totalTerbayar > 0) {
+            $this->status_pembayaran = 'cicilan';
+        } else {
+            $this->status_pembayaran = 'belum_bayar';
+        }
+        $this->save();
+    }
 }
+

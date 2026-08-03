@@ -10,7 +10,7 @@
             <div class="card-header">
                 <h3 class="card-title">Detail Pelatih: {{ $coach->nama_lengkap }}</h3>
                 <div class="card-actions">
-                    <a href="{{ route('coaches.edit', $coach->id) }}" class="btn btn-warning btn-sm">Edit</a>
+                    <a href="{{ route('coaches.edit', [$coach->id] + request()->query()) }}" class="btn btn-warning btn-sm">Edit</a>
                 </div>
             </div>
             <div class="card-body">
@@ -22,10 +22,6 @@
                     <div class="datagrid-item">
                         <div class="datagrid-title">Nama Lengkap</div>
                         <div class="datagrid-content">{{ $coach->nama_lengkap }}</div>
-                    </div>
-                    <div class="datagrid-item">
-                        <div class="datagrid-title">NIK</div>
-                        <div class="datagrid-content">{{ $coach->nik }}</div>
                     </div>
                     <div class="datagrid-item">
                         <div class="datagrid-title">Email</div>
@@ -68,7 +64,7 @@
                 </div>
             </div>
             <div class="card-footer">
-                <a href="{{ route('coaches.index') }}" class="btn btn-link">Kembali</a>
+                <a href="{{ route('coaches.index', request()->query()) }}" class="btn btn-link">Kembali</a>
             </div>
         </div>
     </div>

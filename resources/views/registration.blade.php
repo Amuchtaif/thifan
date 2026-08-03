@@ -41,6 +41,90 @@
         border-radius: 16px;
         padding: 1.5rem;
     }
+    
+    @media (max-width: 576px) {
+        .form-group-card {
+            padding: 1rem 0.75rem !important;
+            border-radius: 12px !important;
+        }
+        .btn-auth-primary {
+            width: 100% !important;
+            min-width: unset !important;
+            padding: 0.85rem 1rem !important;
+            font-size: 1rem !important;
+        }
+        .section-title-divider {
+            margin: 1.5rem 0 1rem !important;
+        }
+        .section-title-divider span {
+            font-size: 0.75rem !important;
+            padding: 0 0.5rem !important;
+    }
+</style>
+<link href="https://cdn.jsdelivr.net/npm/air-datepicker@3.3.5/air-datepicker.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+<link href="https://cdn.jsdelivr.net/npm/select2-bootstrap-5-theme@1.3.0/dist/select2-bootstrap-5-theme.min.css" rel="stylesheet" />
+<style>
+    /* Customize Air Datepicker to match Thifan Green Theme */
+    .air-datepicker {
+        border-radius: 16px !important;
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05) !important;
+        border: 1px solid rgba(0, 0, 0, 0.05) !important;
+        font-family: var(--font-body);
+    }
+    .air-datepicker-cell.-selected-, 
+    .air-datepicker-cell.-selected-.-current- {
+        background: var(--primary) !important;
+        color: white !important;
+    }
+    .air-datepicker-cell.-current- {
+        color: var(--primary) !important;
+        font-weight: bold;
+    }
+    .air-datepicker-cell.-selected-.-focus- {
+        background: var(--primary-light) !important;
+    }
+    .air-datepicker-cell.-focus- {
+        background: rgba(11, 107, 31, 0.1) !important;
+    }
+    .air-datepicker-nav--title i {
+        color: var(--primary) !important;
+    }
+    .air-datepicker-button {
+        color: var(--primary) !important;
+    }
+    .air-datepicker-button:hover {
+        background: rgba(11, 107, 31, 0.05) !important;
+    }
+
+    /* Select2 Bootstrap 5 Theme Override for Thifan Green */
+    .select2-container--bootstrap-5 .select2-selection {
+        border-radius: 12px !important;
+        border: 1.5px solid #E5E7EB !important;
+        padding: 0.6rem 0.85rem !important;
+        font-size: 0.95rem !important;
+        min-height: 48px !important;
+        display: flex !important;
+        align-items: center !important;
+    }
+    .select2-container--bootstrap-5 .select2-selection--single .select2-selection__rendered {
+        color: var(--dark) !important;
+        padding-left: 0 !important;
+    }
+    .select2-container--bootstrap-5.select2-container--focus .select2-selection,
+    .select2-container--bootstrap-5.select2-container--open .select2-selection {
+        border-color: var(--primary) !important;
+        box-shadow: 0 0 0 4px rgba(11, 107, 31, 0.15) !important;
+    }
+    .select2-dropdown {
+        border-radius: 12px !important;
+        border: 1px solid #E5E7EB !important;
+        box-shadow: 0 10px 25px -5px rgba(0,0,0,0.1) !important;
+        overflow: hidden !important;
+    }
+    .select2-results__option--highlighted[aria-selected] {
+        background-color: var(--primary) !important;
+    }
 </style>
 @endsection
 
@@ -86,10 +170,24 @@
                     @enderror
                 </div>
 
-                <!-- NIAT / NIK -->
+                <!-- Provinsi -->
                 <div class="col-md-6">
-                    <label class="form-label">NIAT / NIK <span class="text-danger">*</span></label>
-                    <input type="text" name="niat_nik" class="form-control @error('niat_nik') is-invalid @enderror" value="{{ old('niat_nik') }}" placeholder="Masukkan nomor identitas" required>
+                    <label class="form-label">Provinsi <span class="text-danger">*</span></label>
+                    <select name="provinsi_code" id="provinsi_code" class="form-select @error('provinsi_code') is-invalid @enderror" required>
+                        <option value="">-- Pilih Provinsi --</option>
+                        @foreach($provinces as $prov)
+                            <option value="{{ $prov['code'] }}" {{ old('provinsi_code') == $prov['code'] ? 'selected' : '' }}>{{ $prov['name'] }} ({{ $prov['code'] }})</option>
+                        @endforeach
+                    </select>
+                    @error('provinsi_code')
+                        <div class="text-danger small mt-1">{{ $message }}</div>
+                    @enderror
+                </div>
+
+                <!-- NIATH -->
+                <div class="col-md-6">
+                    <label class="form-label">NIATH <span class="text-danger">*</span></label>
+                    <input type="text" name="niat_nik" id="niat_nik" class="form-control @error('niat_nik') is-invalid @enderror" value="{{ old('niat_nik') }}" placeholder="Akan digenerate otomatis..." readonly required>
                     @error('niat_nik')
                         <div class="text-danger small mt-1">{{ $message }}</div>
                     @enderror
@@ -107,7 +205,7 @@
                 <!-- Tanggal Lahir -->
                 <div class="col-md-6">
                     <label class="form-label">Tanggal Lahir <span class="text-danger">*</span></label>
-                    <input type="date" name="tanggal_lahir" class="form-control @error('tanggal_lahir') is-invalid @enderror" value="{{ old('tanggal_lahir') }}" required>
+                    <input type="text" name="tanggal_lahir" id="tanggal_lahir" class="form-control @error('tanggal_lahir') is-invalid @enderror" value="{{ old('tanggal_lahir') }}" placeholder="Pilih Tanggal Lahir" required autocomplete="off">
                     @error('tanggal_lahir')
                         <div class="text-danger small mt-1">{{ $message }}</div>
                     @enderror
@@ -169,7 +267,7 @@
                 <!-- Tahun Latihan -->
                 <div class="col-md-6">
                     <label class="form-label">Tahun Mulai Latihan <span class="text-danger">*</span></label>
-                    <input type="number" name="tahun_latihan" class="form-control @error('tahun_latihan') is-invalid @enderror" min="1950" max="{{ date('Y') }}" value="{{ old('tahun_latihan') }}" placeholder="Contoh: 2012" required>
+                    <input type="text" name="tahun_latihan" id="tahun_latihan" class="form-control @error('tahun_latihan') is-invalid @enderror" value="{{ old('tahun_latihan') }}" placeholder="Pilih Tahun" required autocomplete="off">
                     @error('tahun_latihan')
                         <div class="text-danger small mt-1">{{ $message }}</div>
                     @enderror
@@ -231,8 +329,112 @@
 @endsection
 
 @section('scripts')
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/air-datepicker@3.3.5/air-datepicker.min.js"></script>
 <script>
     document.addEventListener("DOMContentLoaded", function() {
+        // Initialize Select2 Searchable Dropdown for Provinsi
+        if (typeof $ !== 'undefined' && $.fn.select2) {
+            $('#provinsi_code').select2({
+                theme: 'bootstrap-5',
+                placeholder: '-- Pilih Provinsi --',
+                allowClear: true,
+                width: '100%'
+            }).on('change', function() {
+                triggerGenerateNiath();
+            });
+        }
+
+        const localeId = {
+            days: ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'],
+            daysShort: ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'],
+            daysMin: ['Mi', 'Se', 'Se', 'Ra', 'Ka', 'Ju', 'Sa'],
+            months: ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'],
+            monthsShort: ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'],
+            today: 'Hari Ini',
+            clear: 'Bersihkan',
+            dateFormat: 'yyyy-MM-dd',
+            timeFormat: 'HH:mm',
+            firstDay: 1
+        };
+
+        const provinsiSelect = document.getElementById('provinsi_code');
+        const tanggalLahirInput = document.getElementById('tanggal_lahir');
+        const niatNikInput = document.getElementById('niat_nik');
+
+        function triggerGenerateNiath() {
+            const provCode = provinsiSelect.value;
+            const tglLahir = tanggalLahirInput.value;
+
+            if (provCode && tglLahir) {
+                niatNikInput.placeholder = "Sedang generate...";
+                
+                fetch('{{ route("register.generate-niath") }}', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                    },
+                    body: JSON.stringify({
+                        kode_prov: provCode,
+                        tanggal_lahir: tglLahir
+                    })
+                })
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('Gagal memproses request');
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    if (data.success) {
+                        niatNikInput.value = data.niat;
+                    } else {
+                        niatNikInput.value = '';
+                        niatNikInput.placeholder = "Gagal generate NIATH";
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    niatNikInput.value = '';
+                    niatNikInput.placeholder = "Gagal generate NIATH";
+                });
+            } else {
+                niatNikInput.value = '';
+                niatNikInput.placeholder = "Akan digenerate otomatis...";
+            }
+        }
+
+        provinsiSelect.addEventListener('change', triggerGenerateNiath);
+
+        // Initialize Premium Date Picker for Tanggal Lahir
+        new AirDatepicker('#tanggal_lahir', {
+            locale: localeId,
+            autoClose: true,
+            dateFormat: 'yyyy-MM-dd',
+            maxDate: new Date(),
+            view: 'days',
+            minView: 'days',
+            onSelect({date, formattedDate, datepicker}) {
+                setTimeout(triggerGenerateNiath, 100);
+            }
+        });
+
+        // Initialize Premium Year Picker for Tahun Latihan
+        new AirDatepicker('#tahun_latihan', {
+            locale: localeId,
+            autoClose: true,
+            dateFormat: 'yyyy',
+            view: 'years',
+            minView: 'years',
+            maxDate: new Date()
+        });
+
+        // If validation failed, re-trigger generation if inputs are set
+        if (provinsiSelect.value && tanggalLahirInput.value) {
+            triggerGenerateNiath();
+        }
         const lanahInput = document.getElementById('lanah-input');
         const btnAddLanah = document.getElementById('btn-add-lanah');
         const tagsContainer = document.getElementById('lanah-tags-container');

@@ -34,6 +34,10 @@
             --radius-xl: 24px;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         html, body {
             width: 100%;
             max-width: 100%;
@@ -163,6 +167,17 @@
             align-items: center;
             justify-content: center;
             gap: 8px;
+            text-decoration: none !important;
+        }
+
+        .btn-custom:hover {
+            text-decoration: none !important;
+        }
+
+        .btn-custom:active {
+            transform: scale(0.96) translateY(0) !important;
+            filter: brightness(0.9) !important;
+            transition: all 0.05s ease-out !important;
         }
 
         .btn-primary-custom {
@@ -392,9 +407,9 @@
 
             <div class="collapse navbar-collapse flex-grow-0" id="navMenu">
                 <ul class="navbar-nav align-items-lg-center gap-lg-2">
-                    <li class="nav-item"><a href="{{ url('/') }}" class="nav-link active">Beranda</a></li>
-                    <li class="nav-item"><a href="#about" class="nav-link">Tentang</a></li>
-                    <li class="nav-item"><a href="#program" class="nav-link">Program</a></li>
+                    <li class="nav-item"><a href="#home" class="nav-link active">Beranda</a></li>
+                    <li class="nav-item"><a href="#about" class="nav-link">Tentang Kami</a></li>
+                    <li class="nav-item"><a href="#program" class="nav-link">Alur Pendaftaran</a></li>
                     <li class="nav-item"><a href="#gallery" class="nav-link">Galeri</a></li>
                     <li class="nav-item ms-lg-3"><a href="{{ route('register.create') }}" class="btn-custom btn-secondary-custom py-2 px-4" style="font-size: 0.9rem;">Daftar Pelatih</a></li>
                     <li class="nav-item"><a href="{{ route('login') }}" class="btn-custom btn-outline-light-custom py-2 px-4" style="font-size: 0.9rem; padding-top: 6px !important; padding-bottom: 6px !important;">Masuk</a></li>
@@ -410,10 +425,9 @@
         <div class="container-custom" style="padding: 0 15px;">
             <div class="row g-4">
                 <!-- Logo & Tagline -->
-                <div class="col-lg-3 col-md-6 footer-logo-section">
+                <div class="col-lg-4 col-md-6 footer-logo-section">
                     <a href="{{ url('/') }}" class="d-inline-flex align-items-center gap-3 text-decoration-none mb-3">
                         <div class="d-flex flex-column" style="line-height: 1.1; font-family: 'Outfit', sans-serif;">
-                            <span style="font-size: 0.72rem; font-weight: 700; color: #FFD83D; letter-spacing: 2px;">PERSAUDARAAN</span>
                             <span style="font-size: 1.15rem; font-weight: 800; color: #FFD83D; letter-spacing: 0.5px;">THIFAN PO KHAN</span>
                             <span style="font-size: 0.72rem; font-weight: 700; color: #FFD83D; letter-spacing: 3.5px;">INDONESIA</span>
                         </div>
@@ -437,27 +451,13 @@
                 </div>
 
                 <!-- Navigasi -->
-                <div class="col-lg-2 col-md-6">
+                <div class="col-lg-3 col-md-6">
                     <h5 class="text-uppercase" style="border-left: 2px solid #FFD83D; padding-left: 10px; margin-bottom: 1.25rem;">Navigasi</h5>
                     <ul class="footer-link-list list-unstyled" style="padding-left: 0;">
-                        <li><a href="{{ url('/') }}">Beranda</a></li>
+                        <li><a href="#home">Beranda</a></li>
                         <li><a href="#about">Tentang Kami</a></li>
-                        <li><a href="#program">Program</a></li>
-                        <li><a href="#facilities">Fasilitas</a></li>
+                        <li><a href="#program">Alur Pendaftaran</a></li>
                         <li><a href="#gallery">Galeri</a></li>
-                        <li><a href="#info">Informasi</a></li>
-                    </ul>
-                </div>
-
-                <!-- Program -->
-                <div class="col-lg-2 col-md-6">
-                    <h5 class="text-uppercase" style="border-left: 2px solid #FFD83D; padding-left: 10px; margin-bottom: 1.25rem;">Program</h5>
-                    <ul class="footer-link-list list-unstyled" style="padding-left: 0;">
-                        <li><a href="#kepelatihan">Kepelatihan</a></li>
-                        <li><a href="#lanah">Lanah</a></li>
-                        <li><a href="#tamid">Tamid</a></li>
-                        <li><a href="#tahfidz">Tahfidz</a></li>
-                        <li><a href="#kegiatan">Kegiatan</a></li>
                     </ul>
                 </div>
 
@@ -467,11 +467,11 @@
                     <div class="d-flex flex-column gap-3">
                         <div class="d-flex align-items-start gap-2">
                             <i class="fas fa-map-marker-alt text-white mt-1" style="font-size: 1.1rem; width: 20px;"></i>
-                            <span class="text-white opacity-75">Jl. Abu Bakar No.1<br>Komplek Assunnah, Cirebon, Jawa Barat</span>
+                            <span class="text-white opacity-75">Jl. Kalitanjung No. 52B Kel. Karya Mulya Kec. Kesambi – <br>Kota Cirebon 45135</span>
                         </div>
                         <div class="d-flex align-items-center gap-2">
                             <i class="fas fa-phone-alt text-white" style="font-size: 1.1rem; width: 20px;"></i>
-                            <a href="tel:0851xxxxxxxx" class="text-white opacity-75 text-decoration-none">0851-xxxx-xxxx</a>
+                            <a href="tel:085694132584" class="text-white opacity-75 text-decoration-none">085-694-132-584</a>
                         </div>
                         <div class="d-flex align-items-center gap-2">
                             <i class="fas fa-envelope text-white" style="font-size: 1.1rem; width: 20px;"></i>
@@ -532,7 +532,7 @@
             });
 
             // ========= ScrollSpy =========
-            const sections = document.querySelectorAll("section[id], div[id]");
+            const sections = document.querySelectorAll("section[id]");
             const navLinks = document.querySelectorAll(".navbar-landing .nav-link");
 
             const observerOptions = {

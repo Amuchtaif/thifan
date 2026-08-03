@@ -14,11 +14,6 @@
                 </a>
             </div>
 
-            @if(session('success'))
-            <div class="alert alert-success m-3">
-                {{ session('success') }}
-            </div>
-            @endif
 
             <div class="table-responsive">
                 <table class="table card-table table-vcenter text-nowrap datatable">
@@ -51,6 +46,12 @@
                     </tbody>
                 </table>
             </div>
+
+            @if($galleries->hasPages())
+            <div class="card-footer">
+                {{ $galleries->links('vendor.pagination.custom') }}
+            </div>
+            @endif
         </div>
     </div>
 </div>

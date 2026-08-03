@@ -6,7 +6,7 @@
 @section('content')
 <div class="row">
     <div class="col-12">
-        <form action="{{ route('lanahs.update', $lanah->id) }}" method="POST" class="card">
+        <form action="{{ route('lanahs.update', [$lanah->id] + request()->query()) }}" method="POST" class="card">
             @csrf
             @method('PUT')
             <div class="card-header">
@@ -51,7 +51,7 @@
             </div>
             <div class="card-footer text-end">
                 <div class="d-flex">
-                    <a href="{{ route('lanahs.index') }}" class="btn btn-link">Batal</a>
+                    <a href="{{ route('lanahs.index', request()->query()) }}" class="btn btn-link">Batal</a>
                     <button type="submit" class="btn btn-primary ms-auto">Simpan Perubahan</button>
                 </div>
             </div>

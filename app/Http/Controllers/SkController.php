@@ -31,7 +31,7 @@ class SkController extends Controller
             });
         }
 
-        $sks = $query->paginate(10);
+        $sks = $query->paginate(10)->withQueryString();
         return view('sks.index', compact('sks'));
     }
 
@@ -67,7 +67,7 @@ class SkController extends Controller
 
         Sk::create($validated);
 
-        return redirect()->route('sks.index')->with('success', 'SK berhasil dibuat.');
+        return redirect()->route('sks.index', $request->query())->with('success', 'SK berhasil dibuat.');
     }
 
     public function show(Sk $sk)
@@ -112,16 +112,16 @@ class SkController extends Controller
 
         $sk->update($validated);
 
-        return redirect()->route('sks.index')->with('success', 'SK berhasil diperbarui.');
+        return redirect()->route('sks.index', $request->query())->with('success', 'SK berhasil diperbarui.');
     }
 
-    public function destroy(Sk $sk)
+    public function destroy(Request $request, Sk $sk)
     {
         if (auth()->user()->role === 'pelatih') {
             abort(403, 'Aksi ini dilarang untuk role Pelatih.');
         }
         $sk->delete();
-        return redirect()->route('sks.index')->with('success', 'SK berhasil dihapus.');
+        return redirect()->route('sks.index', $request->query())->with('success', 'SK berhasil dihapus.');
     }
 
     public function generatePdf(Sk $sk)
@@ -137,7 +137,7 @@ class SkController extends Controller
         return $pdf->download('SK_Pelatih_' . str_replace('/', '_', $sk->nomor_sk) . '.pdf');
     }
 
-    public function approve(Sk $sk)
+    public function approve(Request $request, Sk $sk)
     {
         if (auth()->user()->role === 'pelatih') {
             abort(403, 'Aksi ini dilarang untuk role Pelatih.');
@@ -161,7 +161,7 @@ class SkController extends Controller
             }
         });
 
-        return redirect()->route('sks.index')->with('success', 'SK berhasil disetujui dan diaktifkan.');
+        return redirect()->route('sks.index', $request->query())->with('success', 'SK berhasil disetujui dan diaktifkan.');
     }
 
     public function reject(Request $request, Sk $sk)
@@ -188,6 +188,6 @@ class SkController extends Controller
             }
         });
 
-        return redirect()->route('sks.index')->with('success', 'SK berhasil ditolak.');
+        return redirect()->route('sks.index', $request->query())->with('success', 'SK berhasil ditolak.');
     }
 }

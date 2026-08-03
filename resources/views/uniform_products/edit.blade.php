@@ -11,7 +11,7 @@
                 <h3 class="card-title">Edit Produk: {{ $uniformProduct->nama_produk }}</h3>
             </div>
             <div class="card-body">
-                <form action="{{ route('uniform-products.update', $uniformProduct->id) }}" method="POST">
+                <form action="{{ route('uniform-products.update', [$uniformProduct->id] + request()->query()) }}" method="POST">
                     @csrf
                     @method('PUT')
 
@@ -41,26 +41,32 @@
                         </div>
                     </div>
 
-                    <div class="row">
-                        <div class="col-md-6 mb-3">
-                            <label class="form-label">Stok <span class="text-danger">*</span></label>
-                            <input type="number" name="stok" class="form-control @error('stok') is-invalid @enderror" value="{{ old('stok', $uniformProduct->stok) }}" min="0" required>
-                            @error('stok')
-                                <div class="invalid-feedback">{{ $message }}</div>
-                            @enderror
+                    <div class="mb-3">
+                        <label class="form-label fw-bold mb-1">Stok per Ukuran <span class="text-danger">*</span></label>
+                        <p class="text-muted small mb-2">Atur jumlah stok barang untuk masing-masing ukuran:</p>
+                        <div class="row g-2 p-3 bg-light rounded border">
+                            @foreach($sizes as $size)
+                                <div class="col-4 col-sm-2">
+                                    <label class="form-label small text-muted text-center d-block mb-1 fw-bold">{{ $size }}</label>
+                                    <input type="number" name="stok_per_ukuran[{{ $size }}]" class="form-control form-control-sm text-center @error("stok_per_ukuran.{$size}") is-invalid @enderror" value="{{ old("stok_per_ukuran.{$size}", $uniformProduct->stok_per_ukuran[$size] ?? 0) }}" min="0" required>
+                                    @error("stok_per_ukuran.{$size}")
+                                        <div class="invalid-feedback">{{ $message }}</div>
+                                    @enderror
+                                </div>
+                            @endforeach
                         </div>
+                    </div>
 
-                        <div class="col-md-6 mb-3">
-                            <label class="form-label">Status <span class="text-danger">*</span></label>
-                            <select name="status" class="form-select @error('status') is-invalid @enderror" required>
-                                <option value="tersedia" {{ old('status', $uniformProduct->status) == 'tersedia' ? 'selected' : '' }}>Tersedia</option>
-                                <option value="pre_order" {{ old('status', $uniformProduct->status) == 'pre_order' ? 'selected' : '' }}>Pre Order</option>
-                                <option value="habis" {{ old('status', $uniformProduct->status) == 'habis' ? 'selected' : '' }}>Habis</option>
-                            </select>
-                            @error('status')
-                                <div class="invalid-feedback">{{ $message }}</div>
-                            @enderror
-                        </div>
+                    <div class="mb-3">
+                        <label class="form-label">Status <span class="text-danger">*</span></label>
+                        <select name="status" class="form-select @error('status') is-invalid @enderror" required>
+                            <option value="tersedia" {{ old('status', $uniformProduct->status) == 'tersedia' ? 'selected' : '' }}>Tersedia</option>
+                            <option value="pre_order" {{ old('status', $uniformProduct->status) == 'pre_order' ? 'selected' : '' }}>Pre Order</option>
+                            <option value="habis" {{ old('status', $uniformProduct->status) == 'habis' ? 'selected' : '' }}>Habis</option>
+                        </select>
+                        @error('status')
+                            <div class="invalid-feedback">{{ $message }}</div>
+                        @enderror
                     </div>
 
                     <div class="mb-3">
@@ -69,7 +75,7 @@
                     </div>
 
                     <div class="text-end mt-4">
-                        <a href="{{ route('uniform-products.index') }}" class="btn btn-secondary me-2">Batal</a>
+                        <a href="{{ route('uniform-products.index', request()->query()) }}" class="btn btn-secondary me-2">Batal</a>
                         <button type="submit" class="btn btn-primary">Simpan Perubahan</button>
                     </div>
                 </form>
