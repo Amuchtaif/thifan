@@ -37,7 +37,32 @@ class LanahController extends Controller
      */
     public function create()
     {
-        return view('lanahs.create');
+        $nextKodeLanah = self::generateNextKodeLanah();
+        return view('lanahs.create', compact('nextKodeLanah'));
+    }
+
+    /**
+     * Generate auto-increment code for Lanah based on latest record.
+     */
+    public static function generateNextKodeLanah()
+    {
+        $latest = Lanah::orderBy('id', 'desc')->first();
+        if (!$latest || !$latest->kode_lanah) {
+            return 'LNH-001';
+        }
+
+        if (preg_match('/(\d+)$/', $latest->kode_lanah, $matches)) {
+            $num = intval($matches[1]) + 1;
+            $prefix = preg_replace('/\d+$/', '', $latest->kode_lanah);
+            if (empty($prefix)) {
+                $prefix = 'LNH-';
+            }
+            $length = max(3, strlen($matches[1]));
+            return $prefix . str_pad($num, $length, '0', STR_PAD_LEFT);
+        }
+
+        $nextId = (Lanah::max('id') ?? 0) + 1;
+        return 'LNH-' . str_pad($nextId, 3, '0', STR_PAD_LEFT);
     }
 
     /**

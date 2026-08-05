@@ -10,7 +10,7 @@
             <div class="card-header d-flex justify-content-between align-items-center">
                 <h3 class="card-title">Manajemen Lanah</h3>
                 <div class="d-flex align-items-center gap-2">
-                    <button type="button" id="btn-bulk-delete" class="btn btn-danger d-none" data-bs-toggle="modal" data-bs-target="#modal-bulk-delete-lanah">
+                    <button type="button" id="btn-bulk-delete" class="btn btn-danger align-items-center gap-2" style="display: none !important;" data-bs-toggle="modal" data-bs-target="#modal-bulk-delete-lanah">
                         <i class="fas fa-trash-alt me-1"></i> Hapus Terpilih (<span id="selected-count">0</span>)
                     </button>
                     <a href="{{ route('lanahs.create', request()->query()) }}" class="btn btn-primary">
@@ -76,13 +76,9 @@
                                     <a href="{{ route('lanahs.edit', [$lanah->id] + request()->query()) }}" class="btn btn-sm btn-icon btn-warning" title="Edit" style="width: 32px; height: 32px; border-radius: 8px !important;">
                                         <i class="fas fa-edit" style="font-size: 0.85rem;"></i>
                                     </a>
-                                    <form action="{{ route('lanahs.destroy', [$lanah->id] + request()->query()) }}" method="POST" class="d-inline" onsubmit="return confirm('Yakin ingin menghapus data lanah ini?');">
-                                        @csrf
-                                        @method('DELETE')
-                                        <button type="submit" class="btn btn-sm btn-icon btn-danger" title="Hapus" style="width: 32px; height: 32px; border-radius: 8px !important;">
-                                            <i class="fas fa-trash-alt" style="font-size: 0.85rem;"></i>
-                                        </button>
-                                    </form>
+                                    <button type="button" class="btn btn-sm btn-icon btn-danger btn-delete-single-lanah" title="Hapus" style="width: 32px; height: 32px; border-radius: 8px !important;" data-bs-toggle="modal" data-bs-target="#modal-delete-single-lanah" data-nama="{{ $lanah->nama_lanah }}" data-action="{{ route('lanahs.destroy', [$lanah->id] + request()->query()) }}">
+                                        <i class="fas fa-trash-alt" style="font-size: 0.85rem;"></i>
+                                    </button>
                                 </div>
                             </td>
                         </tr>
@@ -141,6 +137,44 @@
         </div>
     </div>
 </div>
+
+<!-- Single Delete Confirmation Modal -->
+<div class="modal modal-blur fade" id="modal-delete-single-lanah" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-sm modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            <div class="modal-status bg-danger"></div>
+            <div class="modal-body text-center py-4">
+                <i class="fas fa-exclamation-triangle fa-3x text-danger mb-3"></i>
+                <h3 class="mb-1 text-dark" style="font-family: var(--tblr-font-display); font-weight: 800;">Hapus Data Lanah?</h3>
+                <div class="text-secondary small" style="line-height: 1.5;">
+                    Apakah Anda yakin ingin menghapus Lanah <strong id="single-delete-lanah-name">-</strong>? <br>
+                    <span class="text-danger fw-bold mt-2 d-block">Tindakan ini tidak dapat dibatalkan!</span>
+                </div>
+            </div>
+            <div class="modal-footer p-2">
+                <div class="w-100">
+                    <div class="row g-2">
+                        <div class="col-6">
+                            <button type="button" class="btn btn-link link-secondary w-100 py-2 border-0" data-bs-dismiss="modal" style="font-weight: 600;">
+                                Batal
+                            </button>
+                        </div>
+                        <div class="col-6">
+                            <form id="form-delete-single-lanah" action="" method="POST">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="btn btn-danger w-100 py-2 d-inline-flex align-items-center justify-content-center" style="font-weight: 600; border-radius: 8px;">
+                                    Ya, Hapus
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
 @endsection
 
 @section('scripts')
@@ -153,6 +187,20 @@
         const modalSelectedCount = document.getElementById('modal-selected-count');
         const bulkDeleteInputs = document.getElementById('bulk-delete-inputs');
 
+        // Single delete modal handling
+        const btnDeleteSingleLanahs = document.querySelectorAll('.btn-delete-single-lanah');
+        const formSingleDelete = document.getElementById('form-delete-single-lanah');
+        const singleDeleteLanahName = document.getElementById('single-delete-lanah-name');
+
+        btnDeleteSingleLanahs.forEach(btn => {
+            btn.addEventListener('click', function () {
+                const action = this.getAttribute('data-action');
+                const nama = this.getAttribute('data-nama');
+                if (formSingleDelete) formSingleDelete.action = action;
+                if (singleDeleteLanahName) singleDeleteLanahName.textContent = nama;
+            });
+        });
+
         function updateBulkDeleteState() {
             const checked = document.querySelectorAll('.lanah-checkbox:checked');
             const count = checked.length;
@@ -160,12 +208,14 @@
             if (modalSelectedCount) modalSelectedCount.textContent = count;
             if (btnBulkDelete) {
                 if (count > 0) {
-                    btnBulkDelete.classList.remove('d-none');
+                    btnBulkDelete.style.setProperty('display', 'inline-flex', 'important');
                 } else {
-                    btnBulkDelete.classList.add('d-none');
+                    btnBulkDelete.style.setProperty('display', 'none', 'important');
                 }
             }
         }
+
+        updateBulkDeleteState();
 
         if (checkAll) {
             checkAll.addEventListener('change', function () {

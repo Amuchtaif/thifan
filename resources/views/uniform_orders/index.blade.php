@@ -20,7 +20,7 @@
                 <h3 class="card-title">Daftar Pesanan Seragam</h3>
                 <div class="d-flex align-items-center gap-2">
                     @if(Auth::user()->role !== 'pelatih')
-                    <button type="button" id="btn-bulk-delete-order" class="btn btn-danger d-none d-inline-flex align-items-center gap-2" data-bs-toggle="modal" data-bs-target="#modal-bulk-delete-order">
+                    <button type="button" id="btn-bulk-delete-order" class="btn btn-danger align-items-center gap-2" style="display: none !important;" data-bs-toggle="modal" data-bs-target="#modal-bulk-delete-order">
                         <i class="fas fa-trash-alt"></i>
                         Hapus Terpilih (<span id="selected-order-count">0</span>)
                     </button>
@@ -654,12 +654,14 @@
             if (modalSelectedCount) modalSelectedCount.textContent = count;
             if (btnBulkDelete) {
                 if (count > 0) {
-                    btnBulkDelete.classList.remove('d-none');
+                    btnBulkDelete.style.setProperty('display', 'inline-flex', 'important');
                 } else {
-                    btnBulkDelete.classList.add('d-none');
+                    btnBulkDelete.style.setProperty('display', 'none', 'important');
                 }
             }
         }
+
+        updateBulkDeleteState();
 
         if (checkAll) {
             checkAll.addEventListener('change', function () {

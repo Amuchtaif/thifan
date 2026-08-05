@@ -28,6 +28,8 @@ Route::middleware('auth')->group(function () {
     Route::post('lanahs/bulk-delete', [App\Http\Controllers\LanahController::class, 'bulkDestroy'])->name('lanahs.bulk-delete');
     Route::resource('lanahs', App\Http\Controllers\LanahController::class);
     Route::post('tamids/bulk-delete', [App\Http\Controllers\TamidController::class, 'bulkDestroy'])->name('tamids.bulk-delete');
+    Route::get('tamids/template', [App\Http\Controllers\TamidController::class, 'downloadTemplate'])->name('tamids.template');
+    Route::post('tamids/import', [App\Http\Controllers\TamidController::class, 'import'])->name('tamids.import');
     Route::resource('tamids', App\Http\Controllers\TamidController::class);
     Route::get('sks/{sk}/pdf', [App\Http\Controllers\SkController::class, 'generatePdf'])->name('sks.pdf');
     Route::resource('sks', App\Http\Controllers\SkController::class);

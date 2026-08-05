@@ -25,7 +25,7 @@
                 <div class="row">
                     <div class="col-md-6 mb-3">
                         <label class="form-label required">Kode Lanah</label>
-                        <input type="text" name="kode_lanah" class="form-control" value="{{ old('kode_lanah') }}" required>
+                        <input type="text" name="kode_lanah" class="form-control" value="{{ old('kode_lanah', $nextKodeLanah ?? '') }}" required>
                     </div>
                     <div class="col-md-6 mb-3">
                         <label class="form-label required">Nama Lanah</label>
